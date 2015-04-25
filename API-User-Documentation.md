@@ -138,5 +138,21 @@ After the authentication, backups and restore invocations, the user may want to 
 
      @GET
      @Path("{service}/activities")
-     public String getActivities(@PathParam("service") String service) { BackupEngine engine = getEngine(service)}      
+     public String getActivities(@PathParam("service") String service) { BackupEngine 
+      engine = getEngine(service)}        
+
+This GET invocation returns a list with the ids of all the current activities on Caboclo.     
+
+***
+
+After listing the current activities ids, the user may want to inspect one individual activity to check its status (Running, Failed, Suspended, Not Started, Canceled or Finished).      
+
+     @GET
+     @Path("{service}/activity/{id}")
+     public String getActivity(@PathParam("service") String service,
+            @PathParam("id") String id)     
+
+This GET invocation returns the current status of one activity. The user must provide the id of the activity on the path url of the HTTP GET request. The Web Server will return the current status of the informed activity.     
+
+***
 
